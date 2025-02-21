@@ -67,7 +67,7 @@ To correctly find the maximum number of moves, you should:
 
 -   To optimize, you can use a visited matrix to keep track of cells you've already processed at a certain level. However, given the constraints, this might not be strictly necessary.
 
-### Code
+#### Code
 
 ```cpp
 
@@ -126,7 +126,7 @@ public:
 
 ```
 
-### Top Down DP
+#### Top Down DP
 
 ```cpp
 class Solution {
