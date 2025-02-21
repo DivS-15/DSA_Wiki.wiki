@@ -1,4 +1,3 @@
-# Dynamic Programming (DP) Notes
 
 ## GFG Contest 178 - DP on Graphs
 
