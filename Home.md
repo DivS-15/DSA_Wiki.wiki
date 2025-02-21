@@ -1,0 +1,12 @@
+# DSA Problem Archive 🚀
+
+## 📌 Categories
+- [Dynamic Programming](https://github.com/DivS-15/DSA_Wiki/wiki/Dynamic-Programming)
+- [Graph Algorithms](https://github.com/DivS-15/DSA_Wiki/wiki/Graph-Algorithms)
+
+### 📖 How to Use:
+1. Click on a category
+2. Add new problems in Markdown format
+3. Use ` ```cpp ` for code blocks
+
+---
