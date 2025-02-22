@@ -1,6 +1,7 @@
 # DSA Problem Archive 🚀
 
 ## 📌 Categories
+- [Daily LeetCode Problems](https://github.com/DivS-15/DSA_Wiki/wiki/Daily problems)
 - [Recusrsion & Backtracking](https://github.com/DivS-15/DSA_Wiki/wiki/Recursion-Backtracking)
 - [Dynamic Programming](https://github.com/DivS-15/DSA_Wiki/wiki/Dynamic-Programming)
 - [Graph Algorithms](https://github.com/DivS-15/DSA_Wiki/wiki/Graph-Algorithms)
