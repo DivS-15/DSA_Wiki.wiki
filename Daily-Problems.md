@@ -2,6 +2,23 @@
 
 ### Problem - [1028. Recover a Tree From Preorder Traversal](https://leetcode.com/problems/recover-a-tree-from-preorder-traversal/)
 
+### Algorithm
+
+1. **Initialize** a stack to keep track of nodes at different depths.
+2. **Initialize** `index` to `0` for traversing the traversal string.
+3. **Iterate** while `index` is within the bounds of the traversal:
+   - **Count** the number of dashes (`-`) to determine the **depth** of the current node.
+   - **Extract** the numerical value of the node by iterating through the digits.
+   - **Create** a new `TreeNode` with the extracted value.
+   - **Adjust** the stack to ensure it aligns with the correct depth by **popping** elements if necessary.
+   - **Attach** the newly created node to its parent:
+     - If the top node of the stack has no left child, **assign** the new node as the **left child**.
+     - Otherwise, **assign** it as the **right child**.
+   - **Push** the new node onto the stack.
+4. **Ensure** the root node is correctly identified by **popping** extra elements from the stack until only one remains.
+5. **Return** the remaining node in the stack as the root of the reconstructed tree.
+
+
 #### Code:
 
 ```cpp
