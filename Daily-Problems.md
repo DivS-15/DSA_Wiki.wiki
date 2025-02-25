@@ -80,3 +80,36 @@ public:
     }
 };
 ```
+
+### Problem - [1524. Number of Sub-arrays With Odd Sum](https://leetcode.com/problems/number-of-sub-arrays-with-odd-sum/)
+
+#### Code:
+```cpp
+class Solution {
+public:
+    int numOfSubarrays(vector<int>& arr) {
+        const int mod = 1e9+7;
+        int evenCount = 1;
+        int oddCount = 0;
+
+        long long total = 0;
+        int prefix = 0;
+
+        for(int num: arr){
+            prefix += num;
+            //odd prefix
+            if(prefix & 1){
+                total += evenCount;
+                oddCount++; 
+            }
+
+            else{
+                total += oddCount;
+                evenCount++;
+            }
+        }
+
+        return total % mod;
+    }
+};
+```
