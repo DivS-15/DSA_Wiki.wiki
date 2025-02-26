@@ -113,3 +113,26 @@ public:
     }
 };
 ```
+
+### Problem - [1749. Maximum Absolute Sum of Any Subarray](https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray/)
+
+#### Code:
+
+```cpp
+class Solution {
+public:
+    int maxAbsoluteSum(vector<int>& nums) {
+        int minPrefix = 0, maxPrefix = 0;
+
+        int prefixSum = 0;
+
+        for(int num: nums){
+            prefixSum += num;
+            minPrefix = min(minPrefix, prefixSum);
+            maxPrefix = max(maxPrefix, prefixSum);
+        }
+
+        return maxPrefix - minPrefix;
+    }
+};
+```
