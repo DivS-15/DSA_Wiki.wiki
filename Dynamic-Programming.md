@@ -254,3 +254,77 @@ public:
     }
 };
 ```
+
+### Problem - [3469. Find Minimum Cost to Remove Array Elements](https://leetcode.com/problems/find-minimum-cost-to-remove-array-elements/)
+
+### Algorithm
+
+1. **Initialization:**
+   - Create a 2D DP table (`dp`) of size `n x n` (where `n` is the length of `nums`) initialized with `-1`. This table will memoize results for subproblems.
+   - Call the helper function `f(0, 1, nums, dp)` where:
+     - `ext` (external index) starts at `0`, representing the element that remains untouched.
+     - `ind` (current index) starts at `1`, representing the next element to consider.
+
+2. **Define the Recursive Function `f(ext, ind, nums, dp)`:**
+
+   - **Base Cases:**
+     1. **Single Element Left:**
+        - If `ind` equals the length of `nums`, only one element remains.
+        - **Return:** `nums[ext]`
+     2. **Two Elements Left:**
+        - If `ind` equals `nums.size() - 1`, there are exactly two elements left.
+        - **Return:** `max(nums[ext], nums[ind])` (cost determined by the maximum of the two remaining elements)
+   
+   - **Memoization Check:**
+     - If `dp[ind][ext]` is not `-1`, the result for this state has been computed.
+     - **Return:** `dp[ind][ext]` immediately.
+
+   - **Recursive Cases (Three Possible Operations):**
+     1. **Operation 1:**
+        - Combine the two elements at indices `ind` and `ind+1`.
+        - Cost = `max(nums[ind], nums[ind+1])` + `f(ext, ind+2, nums, dp)`
+     2. **Operation 2:**
+        - Combine the element at index `ext` with the element at `ind+1`.
+        - Cost = `max(nums[ext], nums[ind+1])` + `f(ind, ind+2, nums, dp)`
+     3. **Operation 3:**
+        - Combine the element at index `ext` with the element at `ind`.
+        - Cost = `max(nums[ext], nums[ind])` + `f(ind+1, ind+2, nums, dp)`
+
+   - **Choose the Minimum Cost:**
+     - Set `dp[ind][ext]` to the minimum of the three operations:
+       - `dp[ind][ext] = min(op1, op2, op3)`
+
+   - **Return the Computed Cost:**
+     - Return `dp[ind][ext]` for the current state.
+
+3. **Final Output:**
+   - The result returned by the initial call `f(0, 1, nums, dp)` is the minimum cost to perform the operations as defined by the problem.
+
+```cpp
+class Solution {
+public:
+    int minCost(vector<int>& nums) {
+        //observations - after performing operations on 3 elements, there's always going to be a case where we have either 1 or 2 elements left --> this is the base case
+
+        //ext = index of the element still in the array
+        vector<vector<int>> dp(nums.size(), vector<int>(nums.size(), -1));
+
+        return f(0, 1, nums, dp);
+    }
+
+    int f(int ext, int ind, vector<int>& nums, vector<vector<int>>& dp){
+        // 1 element left
+        if(ind == nums.size()) return nums[ext];
+        // 2 elements left
+        if(ind == nums.size() - 1) return max(nums[ind], nums[ext]);
+        
+        if(dp[ind][ext] != -1) return dp[ind][ext];
+        
+        int op1 = max(nums[ind], nums[ind+1]) + f(ext, ind + 2, nums, dp);
+        int op2 = max(nums[ext], nums[ind + 1]) + f(ind, ind + 2, nums, dp);
+        int op3 = max(nums[ext], nums[ind]) + f(ind + 1, ind + 2, nums, dp);
+
+        return dp[ind][ext] = min({op1, op2, op3});
+    }
+};
+```
