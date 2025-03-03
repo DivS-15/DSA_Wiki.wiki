@@ -165,3 +165,101 @@ public:
     }
 };
 ```
+
+# Shortest Path Algorithms
+
+### Problem - [505. The Maze II](https://leetcode.com/problems/the-maze-ii/)
+
+This problem involves finding the shortest path in a maze where:
+- A ball can roll in four directions (up, down, left, right)
+- The ball keeps rolling until hitting a wall
+- We need to find the shortest path (in terms of distance) from a start position to a destination
+
+### Algorithm Selection
+Since we need to find the shortest path where weights (distances) vary, Dijkstra's algorithm is the appropriate choice.
+
+## Key Components
+
+### 1. Distance Matrix
+- Initialize a distance matrix with INT_MAX for all cells
+- Set distance[start] = 0
+
+### 2. Priority Queue
+- Use a min priority queue to always process the cell with the smallest distance first
+- Format: {distance, {x, y}}
+
+### 3. Ball Rolling Mechanics
+- For each direction, roll the ball until hitting a wall
+- Count steps taken during rolling
+- Update distances if we find a shorter path
+
+### 4. Termination Conditions
+- Return distance[destination] if reachable
+- Return -1 if the destination is unreachable
+
+## Time and Space Complexity
+- Time Complexity: O(m*n*log(m*n)) where m and n are maze dimensions
+- Space Complexity: O(m*n) for the distance matrix and priority queue
+
+## Edge Cases
+- Check for boundary conditions before accessing the maze
+- Handle the case where the destination is unreachable
+- Skip redundant explorations if we've found a better path already
+
+```cpp
+typedef pair<int, pair<int, int>> pii;
+
+class Solution {
+public:
+    int shortestDistance(vector<vector<int>>& maze, vector<int>& start,
+                         vector<int>& dest) {
+        int m = maze.size();
+        int n = maze[0].size();
+        vector<vector<int>> directions = {{-1, 0}, {1, 0}, {0, 1}, {0, -1}};
+
+        priority_queue<pii, vector<pii>, greater<pii>> pq;
+        // {distance, {x, y}}
+        pq.push({0, {start[0], start[1]}});
+
+        vector<vector<int>> distance(m, vector<int>(n, INT_MAX));
+        distance[start[0]][start[1]] = 0;
+
+        while (!pq.empty()) {
+            auto [dist, pos] = pq.top();
+            auto [x, y] = pos;
+            pq.pop();
+
+            // Skip if we've found a better path already
+            if (dist > distance[x][y])
+                continue;
+
+            for (auto& dir : directions) {
+                int nx = x;
+                int ny = y;
+                int steps = 0;
+                //keep rolling the ball until you hit a wall
+                while(isValidCell(nx + dir[0], ny + dir[1], maze) && maze[nx + dir[0]][ny + dir[1]] == 0){
+                    nx += dir[0];
+                    ny += dir[1];
+                    steps++;
+                }
+
+                if(distance[nx][ny] > distance[x][y] + steps){
+                    distance[nx][ny] = distance[x][y] + steps;
+                    pq.push({distance[nx][ny], {nx, ny}});
+                }
+            }
+        }
+
+        return distance[dest[0]][dest[1]] == INT_MAX ? -1 : distance[dest[0]][dest[1]];
+    }
+
+private:
+    bool isValidCell(int row, int col, vector<vector<int>>& maze) {
+        int m = maze.size();
+        int n = maze[0].size();
+
+        return (row < m && col < n && row >= 0 && col >= 0);
+    }
+};
+```
